@@ -139,6 +139,16 @@ Implement :ConformanceTests: and :AcceptanceTests: from the test scenarios of St
 ### Step 4.3: Tests verification
 Report with a message "#Step 4.3: Tests verification of <module>".
 
+Read the governing `config.yaml` next to the module spec, or at the project root if the module directory has no config. If it defines `unittests-command`, require a nonempty YAML sequence of strings with a nonblank executable name first. Reject a config that also defines `unittests-script`.
+
+Run the sequence directly through the helper below. Pass each element as a separate argument. Preserve spaces and empty arguments. The helper runs the command in a temporary copy of `plain_module/code` and returns the test status.
+
+```text
+<python> "<skill_folder>/scripts/run_unit_tests.py" --timeout <seconds> "<absolute-build-folder>" -- <executable> [<argument> ...]
+```
+
+Use the configured `test-script-timeout` in seconds or the default of 120. For example, `unittests-command: ["go", "test", "./..."]` passes `go test ./...` after the separator. Treat a missing executable or timeout as a runner failure. When `unittests-command` is absent, use the existing unit-test workflow.
+
 If any tests are failing, go back to the implementation step (4.2), debug it and fix implementation code:
 * Run and verify all :ConformanceTests: and :AcceptanceTests: are passing.
 * Run and verify all :UnitTests: are passing.
