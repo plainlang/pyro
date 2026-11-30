@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Verify unit-test command execution without a shell."""
 
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 RUNNER = Path(__file__).resolve().parents[1] / "skills/render-spec/scripts/run_unit_tests.py"
@@ -37,6 +40,18 @@ class UnitTestCommandTests(unittest.TestCase):
         result = self.run_command(sys.executable, "-c", code, "with spaces", "", "echo; literal")
         self.assertEqual(result.returncode, 7, result.stderr)
         self.assertEqual((self.build / "fixture.txt").read_text(encoding="utf-8"), "source")
+
+    @unittest.skipUnless(shutil.which("go"), "Go is not installed")
+    def test_go_discovers_staged_workspace_instead_of_inheriting_gowork(self):
+        (self.build / "go.mod").write_text("module example.test/workspace\n\ngo 1.23.0\n", encoding="utf-8")
+        workspace = self.build / "go.work"
+        workspace.write_text("go 1.23.0\n\nuse .\n", encoding="utf-8")
+        with patch.dict(os.environ, {"GOWORK": str(workspace)}):
+            result = self.run_command("go", "env", "GOWORK")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        staged_workspace = Path(result.stdout.strip())
+        self.assertNotEqual(staged_workspace.resolve(), workspace.resolve())
+        self.assertEqual(staged_workspace.parts[-2:], ("build", "go.work"))
 
     def test_reports_timeout(self):
         result = self.run_command(sys.executable, "-c", "import time; time.sleep(10)", timeout=1)

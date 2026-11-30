@@ -32,6 +32,8 @@ def main():
         env = os.environ.copy()
         env.update(TMPDIR=str(scratch), TMP=str(scratch), TEMP=str(scratch))
         if Path(args.command[0]).name.lower() in {"go", "go.exe"}:
+            # Discover the staged workspace instead of using a caller-supplied path.
+            env.pop("GOWORK", None)
             env.update(
                 GOCACHE=str(root / "go-build-cache"),
                 GOMODCACHE=str(root / "go-mod-cache"),
