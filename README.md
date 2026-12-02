@@ -1,28 +1,29 @@
 # Pyro
 
-Pyro is an open-source renderer for ***plain specifications. It's packaged as an
-agentic skill that renders a `.plain` spec into working and tested code.
+Pyro is an open-source regeneration agent for ***plain specifications. It's
+packaged as an agentic skill that regenerates working and tested code from a
+`.plain` spec.
 
 Invoke it from your agent with:
 
 ```
-/pyro:render-spec <plain-spec-filename>   # if installed as Claude Code plugin
-/render-spec <plain-spec-filename>        # if installed via npx skills or manual copy
+/pyro:regenerate-spec <plain-spec-filename>   # if installed as Claude Code plugin
+/regenerate-spec <plain-spec-filename>        # if installed via npx skills or manual copy
 ```
 
-The skill resolves the modules the target spec requires or imports, renders them
-in dependency order, and writes:
+The skill resolves the modules the target spec requires or imports, regenerates
+them in dependency order, and writes:
 * intermediate implementation code to `plain_module/code/`
 * conformance tests to `plain_module/tests/`
 * the target module's output to `dist/`
-* internal working files (render plan, dependencies, scenarios, requirement lists) to `.pyro/`
+* internal working files (regeneration plan, dependencies, scenarios, requirement lists) to `.pyro/`
 
 The tests come from the test plain files of the spec: one test per scenario, and
 no scenario of pyro's own. By convention a test plain file lives at
 `tests/<module>/<func-id>.plain` next to the spec, and it is bound to its
 functionality by its `module:` and `func_id:` frontmatter. A functionality with
-no test plain file, or one whose file holds no scenario, renders without
-conformance tests and pyro warns about it.
+no test plain file, or one whose file holds no scenario, is regenerated
+without conformance tests and pyro warns about it.
 
 ## Installation
 
@@ -36,7 +37,7 @@ claude plugin install pyro@pyro
 ```
 
 Plugin skills are namespaced by their plugin, so invoke this one as
-`/pyro:render-spec <plain-spec-filename>`.
+`/pyro:regenerate-spec <plain-spec-filename>`.
 
 To stay current automatically, turn on `autoUpdate` for the marketplace in
 `.claude/settings.json` (or `~/.claude/settings.json` for every project):
@@ -72,10 +73,10 @@ npx skills add https://github.com/plainlang/pyro --agent codex
 ```
 
 This copies the skill straight into your agent's skills folder, so it is not
-namespaced — invoke it as `/render-spec <plain-spec-filename>`. To update:
+namespaced — invoke it as `/regenerate-spec <plain-spec-filename>`. To update:
 
 ```bash
-npx skills update render-spec
+npx skills update regenerate-spec
 ```
 
 Add `-g` for a global install, or `-p` to limit the update to the current
@@ -83,14 +84,14 @@ project.
 
 ### Manual installation
 
-Copy the `skills/render-spec` folder from this repo into your agent's skills
+Copy the `skills/regenerate-spec` folder from this repo into your agent's skills
 folder. For Codex that is `.codex/skills/` in your project (or `~/.codex/skills/`
 for every project); other agents have an equivalent folder — see their docs.
 Update it by pulling this repo and copying the folder again.
 
 ## Requirements
 
-Rendering needs **Python 3.8 or newer** on the machine — nothing else, no
+Regeneration needs **Python 3.8 or newer** on the machine — nothing else, no
 third-party packages. The skill finds the interpreter itself, trying `python3`,
 `py -3`, and `python` in that order, stopping at the first that works, and aborts
 with a clear message if none of them does.

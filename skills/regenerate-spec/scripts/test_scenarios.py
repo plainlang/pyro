@@ -10,13 +10,13 @@
 # This script reads the `# <func-id>` headings of the module's ***functional specs***, scans
 # `<module folder>/tests` for every .plain file, binds each one to a functionality by its
 # frontmatter, merges the scenarios of all files bound to the same functionality, and prints
-# them grouped by func-id in render order. The output is the complete and only list of tests
-# the renderer implements for the module - it never invents a scenario of its own.
+# them grouped by func-id in regeneration order. The output is the complete and only list of tests
+# the agent implements for the module - it never invents a scenario of its own.
 #
 # A functionality with no test plain file, or one whose file holds no scenario, is a warning:
-# the module still renders, that functionality just gets no conformance tests. A test plain file
+# the module is still regenerated, that functionality just gets no conformance tests. A test plain file
 # whose `func_id:` names no functionality is an error instead, because its scenarios were written
-# and the render would throw them away - a renamed or deleted functionality, or a typo.
+# and the regeneration would throw them away - a renamed or deleted functionality, or a typo.
 #
 # --output <path> (or --output=<path>) writes the result to <path> instead of stdout, creating
 # missing parent folders, for the same reason plain_sections.py has it: a Windows PowerShell
@@ -27,7 +27,7 @@
 # endings on every platform.
 #
 # Exit: 0 ok (missing or empty test plain files only warn), 1 a spec in the syntax pyro no
-#       longer renders, a malformed func-id, a test plain file bound to no functionality, an
+#       longer supports, a malformed func-id, a test plain file bound to no functionality, an
 #       unreadable file or an unwritable --output path, 2 usage error.
 
 import os
@@ -108,7 +108,7 @@ def scenarios(body, where):
 
 
 def func_ids(spec):
-    """The func-ids of the module's ***functional specs***, in render order."""
+    """The func-ids of the module's ***functional specs***, in regeneration order."""
     body = extract(spec, "functional specs", False)
     if body is None:
         warning("no functional specs in %s" % spec)
@@ -118,7 +118,7 @@ def func_ids(spec):
     for line in lines:
         if plain_sections.marker_name(line) == "acceptance tests":
             error(
-                "%s holds a nested ***acceptance tests*** block. pyro renders the current "
+                "%s holds a nested ***acceptance tests*** block. pyro supports the current "
                 "syntax only: every functionality is a `# <func-id>` heading and its scenarios "
                 "live in a test plain file under %s/." % (spec, TESTS_FOLDER)
             )
@@ -140,7 +140,7 @@ def func_ids(spec):
 
     if not found:
         error(
-            "%s has no `# <func-id>` heading in ***functional specs***. pyro renders the "
+            "%s has no `# <func-id>` heading in ***functional specs***. pyro supports the "
             "current syntax only: every functionality is a `# <func-id>` heading and its "
             "scenarios live in a test plain file under %s/." % (spec, TESTS_FOLDER)
         )
@@ -177,7 +177,7 @@ def bind(spec, module, ids):
             continue  # a test plain file of another module
         if front["func_id"] not in bound:
             # Its scenarios were written for something: a renamed or deleted functionality, or
-            # a typo. Rendering on would throw them away without anyone noticing.
+            # a typo. Regenerating on would throw them away without anyone noticing.
             error("%s names `%s`, which is not a functionality of %s. Point `func_id:` at the "
                   "functionality the scenarios belong to, or delete the file."
                   % (where, front["func_id"], module))
@@ -204,7 +204,7 @@ def merge(module, func_id, files):
     """The output block of one functionality, and whether it got any scenario."""
     out = ["## " + func_id]
     if not files:
-        warning("%s:%s has no test plain file; it renders without conformance tests"
+        warning("%s:%s has no test plain file; it is regenerated without conformance tests"
                 % (module, func_id))
         out.append("")
         out.append("> no test plain file")
@@ -230,7 +230,7 @@ def merge(module, func_id, files):
                 merged[marker].append((scenario_id, body))
 
     if not seen:
-        warning("%s:%s has no test scenario; it renders without conformance tests"
+        warning("%s:%s has no test scenario; it is regenerated without conformance tests"
                 % (module, func_id))
         out.append("> no test scenarios")
         return out, False
@@ -243,7 +243,7 @@ def merge(module, func_id, files):
 
 def report(module, ids, bound):
     out = ["# Test scenarios of " + module, ""]
-    out.append("> The complete list of tests to implement for this module. The renderer")
+    out.append("> The complete list of tests to implement for this module. The agent")
     out.append("> implements these scenarios and no others; it never invents one.")
     for func_id in ids:
         out.append("")

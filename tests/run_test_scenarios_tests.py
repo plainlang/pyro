@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for skills/render-spec/scripts/test_scenarios.py.
+# Tests for skills/regenerate-spec/scripts/test_scenarios.py.
 #
 # Usage: python3 tests/run_test_scenarios_tests.py   (normally via tests/run_tests.py)
 # Exit:  0 all assertions passed, 1 something failed.
@@ -20,7 +20,7 @@ import harness
 from harness import assert_rc, assert_stdout, bad, ok, read, run
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "skills", "render-spec", "scripts", "test_scenarios.py")
+SCRIPT = os.path.join(ROOT, "skills", "regenerate-spec", "scripts", "test_scenarios.py")
 FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 EXPECTED = os.path.join(ROOT, "tests", "expected")
 
@@ -124,7 +124,7 @@ func_id: beta
 """)
     want = b"""# Test scenarios of shapes
 
-> The complete list of tests to implement for this module. The renderer
+> The complete list of tests to implement for this module. The agent
 > implements these scenarios and no others; it never invents one.
 
 ## alpha
@@ -290,14 +290,14 @@ It names a functionality that is gone.
         bad("the stale file and its func-id are named in the error",
             err.decode("utf-8", "replace"))
 
-    # 6. The syntax pyro no longer renders: a nested block, or bullets with no func-id.
+    # 6. The syntax pyro no longer supports: a nested block, or bullets with no func-id.
     assert_rc("a nested acceptance tests block exits 1", 1, OLD_SYNTAX)
     if b"nested ***acceptance tests***" in run(OLD_SYNTAX)[2]:
         ok("the nested block is named in the error")
     else:
         bad("the nested block is named in the error")
     bullets = module(tmp, "bullets", """---
-description: Functional specs as bullets, the shape pyro no longer renders.
+description: Functional specs as bullets, the shape pyro no longer supports.
 ---
 
 ***functional specs***
@@ -310,8 +310,8 @@ description: Functional specs as bullets, the shape pyro no longer renders.
     else:
         bad("the missing heading is named in the error")
 
-    # 7. Malformed ids. A func-id names files and render steps, so it stops the run; a
-    # scenario-id only labels a test, so it warns and the scenario is still rendered.
+    # 7. Malformed ids. A func-id names files and regeneration steps, so it stops the run; a
+    # scenario-id only labels a test, so it warns and the scenario is still regenerated.
     shouty = module(tmp, "shouty", SPEC.replace("# alpha", "# Alpha Spec"))
     assert_rc("a func-id that is not lowercase-hyphen exits 1", 1, shouty)
     loud = module(tmp, "loud")
@@ -323,7 +323,7 @@ func_id: alpha
 ***conformance tests***
 
 # Shouty Scenario
-It still renders.
+It is still regenerated.
 
 ***acceptance tests***
 """)

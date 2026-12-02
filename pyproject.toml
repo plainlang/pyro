@@ -3,10 +3,10 @@
 [project]
 name = "pyro"
 version = "0.5.0"
-description = "Renders a .plain specification module into working, tested code."
+description = "Regenerates working, tested code from a .plain specification module."
 readme = "README.md"
 requires-python = ">=3.8"
-keywords = ["plain", "spec", "codegen", "render", "sdd"]
+keywords = ["plain", "spec", "codegen", "regenerate", "sdd"]
 
 [project.urls]
 Homepage = "https://github.com/plainlang/pyro"
@@ -31,7 +31,7 @@ version_toml = ["pyproject.toml:project.version"]
 # manifest and the skill's own metadata cannot drift from a release.
 version_variables = [
   ".claude-plugin/plugin.json:version",
-  "skills/render-spec/SKILL.md:version",
+  "skills/regenerate-spec/SKILL.md:version",
 ]
 
 [tool.semantic_release.changelog]
