@@ -47,7 +47,8 @@ jobs:
         # cross-platform claim. The label keeps the job name (which branch
         # protection references) stable across runner image renames.
         include:
-          - os: ubuntu-latest
+          # ubuntu-24.04 is the newest Ubuntu image that has Python 3.8.
+          - os: ubuntu-24.04
             label: ubuntu
           - os: windows-latest
             label: windows
