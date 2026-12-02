@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for skills/render-spec/scripts/check_version.py.
+# Tests for skills/regenerate-spec/scripts/check_version.py.
 #
 # Usage: python3 tests/run_check_version_tests.py   (normally via tests/run_tests.py)
 # Exit:  0 all assertions passed, 1 something failed.
@@ -21,7 +21,7 @@ import harness
 from harness import assert_rc, assert_stdout, bad, ok, run
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "skills", "render-spec", "scripts", "check_version.py")
+SCRIPT = os.path.join(ROOT, "skills", "regenerate-spec", "scripts", "check_version.py")
 
 harness.set_script(SCRIPT)
 
@@ -32,7 +32,7 @@ def write_skill_md(tmp, name, version):
         handle.write(
             (
                 "---\n"
-                "name: render-spec\n"
+                "name: regenerate-spec\n"
                 "description: >-\n"
                 "  A fixture. Mentions version: 9.9.9 to prove only the key counts.\n"
                 "metadata:\n"

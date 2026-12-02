@@ -1,13 +1,13 @@
 {
   "name": "pyro",
   "version": "0.5.0",
-  "description": "Renders a .plain specification module into working, tested code.",
+  "description": "Regenerates working, tested code from a .plain specification module.",
   "author": {
     "name": "Codeplain-ai",
     "url": "https://github.com/Codeplain-ai"
   },
   "homepage": "https://github.com/plainlang/pyro",
   "repository": "https://github.com/plainlang/pyro",
-  "keywords": ["plain", "spec", "codegen", "render", "sdd"],
-  "skills": ["./skills/render-spec"]
+  "keywords": ["plain", "spec", "codegen", "regenerate", "sdd"],
+  "skills": ["./skills/regenerate-spec"]
 }
