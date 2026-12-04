@@ -2,7 +2,8 @@
 name: regenerate-spec
 description: >-
   Regenerates working, tested code from a .plain specification module. Use when
-  asked to regenerate, render, build, or implement a .plain spec file or module:
+  asked to regenerate code from a .plain spec file or module, or to render,
+  build, or implement one:
   resolves and regenerates its required/imported modules in dependency order,
   producing implementation code in plain_module/code/, conformance tests in
   plain_module/tests/, and the target module's output in dist/.
@@ -39,7 +40,7 @@ Your mission is to implement software code as defined by .plain specifications (
 To understand the specs language, load the complete `<skill_folder>/references/plain-lang.md`.
 
 Input arguments are:
-* <TargetModule> which is the filename of to the module spec to be regenerated.
+* <TargetModule> which is the filename of to the module spec to regenerate from.
 
 Inputs artifacts are:
 * specs of <TargetModule> and the modules it requires or imports, including referenced files inside the specs.
@@ -89,8 +90,8 @@ If any dependency is missing - DO NOT INSTALL ANYTHING, but do:
 Report with a message "Step 3.1: Dependencies".
 
 Gather all :plainImplementationReqs: and :plainTestReqs: from all specs of the modules' to be regenerated:
-* `<python> "<skill_folder>/scripts/plain_sections.py" --include-filename impl-reqs <all specs to be regenerated>`
-* `<python> "<skill_folder>/scripts/plain_sections.py" --include-filename test-reqs <all specs to be regenerated>`
+* `<python> "<skill_folder>/scripts/plain_sections.py" --include-filename impl-reqs <all specs to regenerate from>`
+* `<python> "<skill_folder>/scripts/plain_sections.py" --include-filename test-reqs <all specs to regenerate from>`
 
 Write a list of all the required dependencies for implementation and for tests into `.pyro/dependencies.md` file. Verify all the all the dependendencies are present and update the list.
 

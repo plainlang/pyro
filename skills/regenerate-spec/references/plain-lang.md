@@ -68,7 +68,7 @@ A func-id is lowercase letters, digits and hyphens (`add-task`, `export-csv-2`, 
 
 Each functional spec must be limited in complexity. If a spec is too complex, the agent responds with "Functional spec too complex!" and it must be broken down into smaller specs. Complexity is measured in lines of code - each spec should imply no more than 200 lines of code.
 
-Functional specs are in **sequential order** and regenerated incrementally, one by one. When a spec is regenerated, only **previous** functional specs are in the agent's context — those earlier in the list, plus any from `requires` modules; later specs are invisible, so a spec can never reference or anticipate what comes after it. The order of the headings is the regeneration order; the func-id itself carries no order. This ordering matters for incremental regeneration and for detecting conflicts between specs.
+Functional specs are in **sequential order**, and code is regenerated from them incrementally, one by one. When the code for a spec is regenerated, only **previous** functional specs are in the agent's context — those earlier in the list, plus any from `requires` modules; later specs are invisible, so a spec can never reference or anticipate what comes after it. The order of the headings is the regeneration order; the func-id itself carries no order. This ordering matters for incremental regeneration and for detecting conflicts between specs.
 
 ## Test Plain Files
 
@@ -94,7 +94,7 @@ A :User: adds a :Task: with an empty name. :App: rejects it and :TaskList: stays
 - The frontmatter has exactly two keys, both required: `module:` is the spec plain file's name without `.plain`, and `func_id:` is the func-id of the functionality the scenarios belong to.
 - Both sections are required and `***conformance tests***` comes first. Both may be empty — the minimal valid file is the frontmatter and the two markers.
 - `***conformance tests***` holds the scenarios of the **expected use** of the functionality: its main path, with valid parameters, the expected caller, and the data present. They gate the functionality: it is done only when every conformance scenario passes.
-- `***acceptance tests***` holds the scenarios of use that is **not expected**: invalid parameters, wrong or missing authentication, missing data. An acceptance scenario is regenerated after the conformance tests of its functionality pass.
+- `***acceptance tests***` holds the scenarios of use that is **not expected**: invalid parameters, wrong or missing authentication, missing data. The test for an acceptance scenario is regenerated after the conformance tests of its functionality pass.
 - A scenario is a `# <scenario-id>` heading followed by free text that says what is done and what result is expected. A scenario-id has the same syntax as a func-id and is unique for its functionality.
 - Scenarios describe behavior through the observable interface (CLI, HTTP, files, UI). They never name a function, class or file of the implementation, and the generated test never reaches into the implementation's internals.
 
