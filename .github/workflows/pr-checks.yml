@@ -47,7 +47,8 @@ jobs:
         # cross-platform claim. The label keeps the job name (which branch
         # protection references) stable across runner image renames.
         include:
-          - os: ubuntu-latest
+          # ubuntu-24.04 is the newest Ubuntu image that has Python 3.8.
+          - os: ubuntu-24.04
             label: ubuntu
           - os: windows-latest
             label: windows
@@ -108,7 +109,7 @@ jobs:
           # for minutes, so skip it for this throwaway toolchain install.
           NPM_CONFIG_AUDIT: 'false'
           NPM_CONFIG_FUND: 'false'
-        run: npx --yes skills-ref validate skills/render-spec
+        run: npx --yes skills-ref validate skills/regenerate-spec
 
   version-sync:
     name: Validations / versions synced
@@ -133,7 +134,7 @@ jobs:
               versions["pyproject.toml"] = tomllib.load(f)["project"]["version"]
           with open(".claude-plugin/plugin.json") as f:
               versions["plugin.json"] = json.load(f)["version"]
-          with open("skills/render-spec/SKILL.md") as f:
+          with open("skills/regenerate-spec/SKILL.md") as f:
               match = re.search(r'^\s*version:\s*"?([^"\s]+)"?\s*$', f.read(), re.M)
           if not match:
               sys.exit("No version found in SKILL.md frontmatter.")

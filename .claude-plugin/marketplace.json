@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "pyro",
-  "description": "pyro, the open-source renderer for .plain specifications.",
+  "description": "pyro, the open-source regeneration agent for .plain specifications.",
   "owner": {
     "name": "Codeplain-ai",
     "url": "https://github.com/Codeplain-ai"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "pyro",
-      "description": "Renders a .plain specification module into working, tested code.",
+      "description": "Regenerates working, tested code from a .plain specification module.",
       "source": "./",
       "category": "development",
       "homepage": "https://github.com/plainlang/pyro"

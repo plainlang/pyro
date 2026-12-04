@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Report the render-spec skill's own version and whether a newer stable
+# Report the regenerate-spec skill's own version and whether a newer stable
 # release has been published.
 #
 # Usage: check_version.py current [--skill-md <path>]
@@ -25,7 +25,7 @@
 #              unknown           the latest version could not be determined
 #          Unlike `latest`, network trouble is not an error here: check
 #          degrades to `latest: unknown` / `status: unknown` and exits 0,
-#          because an update hint must never break a render.
+#          because an update hint must never break a regeneration.
 #
 # --skill-md <path> and --url <url> (also the = spellings) override where the
 # current and latest versions are read from; the tests use them with fixture
