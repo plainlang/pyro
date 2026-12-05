@@ -31,7 +31,7 @@ version_toml = ["pyproject.toml:project.version"]
 # manifest and the skill's own metadata cannot drift from a release.
 version_variables = [
   ".claude-plugin/plugin.json:version",
-  "skills/regenerate-spec/SKILL.md:version",
+  "skills/regenerate-module/SKILL.md:version",
 ]
 
 [tool.semantic_release.changelog]

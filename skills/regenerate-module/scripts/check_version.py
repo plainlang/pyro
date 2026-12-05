@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Report the regenerate-spec skill's own version and whether a newer stable
+# Report the regenerate-module skill's own version and whether a newer stable
 # release has been published.
 #
 # Usage: check_version.py current [--skill-md <path>]
