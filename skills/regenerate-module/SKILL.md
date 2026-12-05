@@ -1,5 +1,5 @@
 ---
-name: regenerate-spec
+name: regenerate-module
 description: >-
   Regenerates working, tested code from a .plain specification module. Use when
   asked to regenerate code from a .plain spec file or module, or to render,

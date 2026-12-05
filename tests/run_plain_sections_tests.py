@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for skills/regenerate-spec/scripts/plain_sections.py.
+# Tests for skills/regenerate-module/scripts/plain_sections.py.
 #
 # Usage: python3 tests/run_plain_sections_tests.py   (normally via tests/run_tests.py)
 # Exit:  0 all assertions passed, 1 something failed.
@@ -21,7 +21,7 @@ import harness
 from harness import assert_rc, assert_stdout, bad, ok, read, run
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "skills", "regenerate-spec", "scripts", "plain_sections.py")
+SCRIPT = os.path.join(ROOT, "skills", "regenerate-module", "scripts", "plain_sections.py")
 FIXTURES = os.path.join(ROOT, "tests", "fixtures")
 EXPECTED = os.path.join(ROOT, "tests", "expected")
 

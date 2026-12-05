@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Tests for skills/regenerate-spec/scripts/copy_folder.py.
+# Tests for skills/regenerate-module/scripts/copy_folder.py.
 #
 # Usage: python3 tests/run_copy_folder_tests.py   (normally via tests/run_tests.py)
 # Exit:  0 all assertions passed, 1 something failed.
@@ -18,7 +18,7 @@ import harness
 from harness import assert_rc, assert_stdout, bad, ok, read
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "skills", "regenerate-spec", "scripts", "copy_folder.py")
+SCRIPT = os.path.join(ROOT, "skills", "regenerate-module", "scripts", "copy_folder.py")
 
 harness.set_script(SCRIPT)
 

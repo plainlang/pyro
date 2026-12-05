@@ -7,8 +7,8 @@ packaged as an agentic skill that regenerates working and tested code from a
 Invoke it from your agent with:
 
 ```
-/pyro:regenerate-spec <plain-spec-filename>   # if installed as Claude Code plugin
-/regenerate-spec <plain-spec-filename>        # if installed via npx skills or manual copy
+/pyro:regenerate-module <plain-spec-filename>   # if installed as Claude Code plugin
+/regenerate-module <plain-spec-filename>        # if installed via npx skills or manual copy
 ```
 
 The skill resolves the modules the target spec requires or imports, regenerates
@@ -37,7 +37,7 @@ claude plugin install pyro@pyro
 ```
 
 Plugin skills are namespaced by their plugin, so invoke this one as
-`/pyro:regenerate-spec <plain-spec-filename>`.
+`/pyro:regenerate-module <plain-spec-filename>`.
 
 To stay current automatically, turn on `autoUpdate` for the marketplace in
 `.claude/settings.json` (or `~/.claude/settings.json` for every project):
@@ -73,10 +73,10 @@ npx skills add https://github.com/plainlang/pyro --agent codex
 ```
 
 This copies the skill straight into your agent's skills folder, so it is not
-namespaced — invoke it as `/regenerate-spec <plain-spec-filename>`. To update:
+namespaced — invoke it as `/regenerate-module <plain-spec-filename>`. To update:
 
 ```bash
-npx skills update regenerate-spec
+npx skills update regenerate-module
 ```
 
 Add `-g` for a global install, or `-p` to limit the update to the current
@@ -84,7 +84,7 @@ project.
 
 ### Manual installation
 
-Copy the `skills/regenerate-spec` folder from this repo into your agent's skills
+Copy the `skills/regenerate-module` folder from this repo into your agent's skills
 folder. For Codex that is `.codex/skills/` in your project (or `~/.codex/skills/`
 for every project); other agents have an equivalent folder — see their docs.
 Update it by pulling this repo and copying the folder again.
