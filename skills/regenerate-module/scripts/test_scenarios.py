@@ -13,6 +13,9 @@
 # them grouped by func-id in regeneration order. The output is the complete and only list of tests
 # the agent implements for the module - it never invents a scenario of its own.
 #
+# Lines inside a fenced code block are kept as plain text, so a marker, heading or `>` line
+# there has no effect. Fences are found the same way as in plain_sections.py.
+#
 # A functionality with no test plain file, or one whose file holds no scenario, is a warning:
 # the module is still regenerated, that functionality just gets no conformance tests. A test plain file
 # whose `func_id:` names no functionality is an error instead, because its scenarios were written
@@ -88,13 +91,25 @@ def frontmatter(path):
     return {}  # no closing marker: the file has no usable frontmatter
 
 
+def outside_fences(lines):
+    """Per line, whether it is outside every fenced code block of a section body.
+
+    A body whose fence never closes is read with no fences.
+    """
+    inside = plain_sections.fenced(lines)
+    if inside is None:
+        return [True] * len(lines)
+    return [not flag for flag in inside]
+
+
 def scenarios(body, where):
     """[(scenario-id, [body lines])] in file order, from a section body or None."""
     found = []
     if body is None:
         return found
-    for line in body.split("\n"):
-        match = HEADING_RE.match(line)
+    lines = body.split("\n")
+    for line, outside in zip(lines, outside_fences(lines)):
+        match = HEADING_RE.match(line) if outside else None
         if match is not None:
             found.append((match.group(1), []))
         elif found:
@@ -115,8 +130,9 @@ def func_ids(spec):
         return []
 
     lines = body.split("\n")
-    for line in lines:
-        if plain_sections.marker_name(line) == "acceptance tests":
+    outside = outside_fences(lines)
+    for line, plain in zip(lines, outside):
+        if plain and plain_sections.marker_name(line) == "acceptance tests":
             error(
                 "%s holds a nested ***acceptance tests*** block. pyro supports the current "
                 "syntax only: every functionality is a `# <func-id>` heading and its scenarios "
@@ -125,8 +141,8 @@ def func_ids(spec):
             return None
 
     found = []
-    for line in lines:
-        match = HEADING_RE.match(line)
+    for line, plain in zip(lines, outside):
+        match = HEADING_RE.match(line) if plain else None
         if match is None:
             continue
         if ID_RE.match(match.group(1)) is None:

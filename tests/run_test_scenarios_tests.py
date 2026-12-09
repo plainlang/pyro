@@ -333,6 +333,136 @@ It is still regenerated.
     else:
         bad("a malformed scenario-id warns and the scenario is kept")
 
+    # 7b. Inside a fenced code block a heading or a section marker is plain text, in the
+    # functional specs and in a test plain file alike.
+    fences = module(tmp, "fences", SPEC.replace("The first functionality.", """The first functionality. It prints:
+
+```
+# not-a-func-id
+```"""))
+    test_file(fences, "fences", "alpha", """---
+module: fences
+func_id: alpha
+---
+
+***conformance tests***
+
+# prints-a-block
+The output is:
+
+````text
+# not-a-scenario
+***acceptance tests***
+````
+
+***acceptance tests***
+
+# rejects-nothing
+Nothing is rejected.
+""")
+    rc, out, err = run(fences)
+    if (rc == 0 and b"\n# not-a-scenario\n***acceptance tests***\n````\n" in out
+            and b"## not-a-func-id" not in out and b"\n# rejects-nothing\n" in out
+            and b"before the first" not in err):
+        ok("a heading or a marker inside a fence is plain text")
+    else:
+        bad("a heading or a marker inside a fence is plain text",
+            "exit %d, err %r" % (rc, err))
+
+    # 7c. A fence still open at the end warns once, and the file is read with no fences.
+    open_fence = module(tmp, "open-fence")
+    test_file(open_fence, "open-fence", "alpha", """---
+module: open-fence
+func_id: alpha
+---
+
+***conformance tests***
+
+# shows-a-block
+```
+# second-scenario
+Still read as a scenario.
+
+***acceptance tests***
+""")
+    rc, out, err = run(open_fence)
+    if rc == 0 and b"\n# second-scenario\n" in out and err.count(b"never closed") == 1:
+        ok("an unclosed fence warns once and the file is read as before")
+    else:
+        bad("an unclosed fence warns once and the file is read as before",
+            "exit %d, err %r" % (rc, err))
+
+    # 7d. A missing closer is read like an unclosed fence when a later fence of the same kind
+    # opens with an info string: one warning, and the file is read with no fences.
+    missing = module(tmp, "missing-closer")
+    test_file(missing, "missing-closer", "alpha", """---
+module: missing-closer
+func_id: alpha
+---
+
+***conformance tests***
+
+# prints-json
+The output is:
+
+```json
+{"a": 1}
+
+# prints-other
+Some text.
+
+***acceptance tests***
+
+# rejects-bad
+Input:
+
+```json
+{"bad": true}
+```
+""")
+    rc, out, err = run(missing)
+    if (rc == 0 and b"\n# prints-other\n" in out
+            and b"\n***acceptance tests***\n\n# rejects-bad\n" in out
+            and err.count(b"never closed") == 1):
+        ok("a missing closer before a later fence warns and the test file is read as before")
+    else:
+        bad("a missing closer before a later fence warns and the test file is read as before",
+            "exit %d, err %r" % (rc, err))
+    missing_spec = module(tmp, "missing-spec", """---
+description: A closer is missing in the first functionality.
+---
+
+***functional specs***
+
+# alpha
+Prints:
+
+```text
+hello
+
+# beta
+Prints:
+
+```text
+bye
+```
+""")
+    rc, out, err = run(missing_spec)
+    if rc == 0 and b"\n## beta\n" in out and err.count(b"never closed") == 1:
+        ok("a missing closer before a later fence warns and the spec is read as before")
+    else:
+        bad("a missing closer before a later fence warns and the spec is read as before",
+            "exit %d, err %r" % (rc, err))
+
+    # 7e. A fence indented with a tab, as in a list item, closes on a tab-indented line too.
+    tabbed = module(tmp, "tabbed", SPEC.replace("The first functionality.",
+                                                "- Prints:\n\t```\n\t# not-a-func-id\n\t```"))
+    rc, out, err = run(tabbed)
+    if rc == 0 and b"## not-a-func-id" not in out and b"never closed" not in err:
+        ok("a tab-indented fence closes on a tab-indented line")
+    else:
+        bad("a tab-indented fence closes on a tab-indented line", "exit %d, err %r" % (rc, err))
+
     # 8. A module with no functional specs at all is a warning, not a failure.
     assert_rc("a spec with no functional specs exits 0", 0, EMPTY)
     if b"no functional specs" in run(EMPTY)[2]:
