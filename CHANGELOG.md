@@ -8,6 +8,14 @@ entries go directly below the marker.
 
 <!-- version list -->
 
+## v0.6.1 (2026-12-09)
+
+### Bug Fixes
+
+- Read lines inside code fences as plain text
+  ([`fa0804b`](https://github.com/plainlang/pyro/commit/fa0804b14b3cb033db27a8c51fdd8b8a47c231e0))
+
+
 ## v0.6.0 (2026-12-09)
 
 ### Continuous Integration
