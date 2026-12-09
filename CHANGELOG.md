@@ -8,6 +8,48 @@ entries go directly below the marker.
 
 <!-- version list -->
 
+## v0.6.0 (2026-12-09)
+
+### Continuous Integration
+
+- Post merges and releases to Slack
+  ([`4ccfe44`](https://github.com/plainlang/pyro/commit/4ccfe447b7ac3b2b1ffe9343939e3b67a5b82e72))
+
+- Run the Linux tests on ubuntu-24.04
+  ([`10f9e3e`](https://github.com/plainlang/pyro/commit/10f9e3ebad05ea8544e059f5e169bf3538834ceb))
+
+- **release**: Fix edge cases in the Linear release step
+  ([`f6415ed`](https://github.com/plainlang/pyro/commit/f6415ed660970b326c47bd15c8c34e801a60c449))
+
+- **release**: Leave quoted fences and multi-backtick code unlinked
+  ([`c9b63b6`](https://github.com/plainlang/pyro/commit/c9b63b653bbc95fe9b3d8b8789df0dbdda58bcb3))
+
+- **release**: Match code fences fully and fix re-run bases
+  ([`aa3b8d0`](https://github.com/plainlang/pyro/commit/aa3b8d0ba2449d24374ebf8c65c29db4a64091c1))
+
+- **release**: Record stable releases in Linear
+  ([`8fc7a5e`](https://github.com/plainlang/pyro/commit/8fc7a5eb141ca29111277148c3161b19758b4a26))
+
+- **release**: Time out the Linear release job after 10 minutes
+  ([`aaebe19`](https://github.com/plainlang/pyro/commit/aaebe19aab3a96104f6763fbe43938b0e0177d9d))
+
+### Documentation
+
+- Mention that stable releases are recorded in Linear
+  ([`a657533`](https://github.com/plainlang/pyro/commit/a6575339e5aa83650770972254d6735a7a1e1b2e))
+
+- Say that code is regenerated from the specs
+  ([`2a99189`](https://github.com/plainlang/pyro/commit/2a9918948570640004c9f5b14a64fe13dc43e539))
+
+### Features
+
+- Rename the skill to regenerate-module
+  ([`669252c`](https://github.com/plainlang/pyro/commit/669252cac313c17420852523bcb786d0a77e467c))
+
+- Rename the skill to regenerate-spec
+  ([`1947113`](https://github.com/plainlang/pyro/commit/194711321b953e1028c30042eef9a988f46bfc7a))
+
+
 ## v0.5.0 (2026-11-02)
 
 ### Bug Fixes
