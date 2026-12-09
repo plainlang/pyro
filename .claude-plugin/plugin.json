@@ -1,6 +1,6 @@
 {
   "name": "pyro",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Regenerates working, tested code from a .plain specification module.",
   "author": {
     "name": "Codeplain-ai",
