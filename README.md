@@ -1,5 +1,11 @@
 # Pyro
 
+> [!WARNING]
+> **This repository is deprecated and archived.**
+> Its contents have been merged into [plainlang/rs-toolkit](https://github.com/plainlang/rs-toolkit).
+> 
+> Please open new issues and pull requests there.
+
 Pyro is an open-source regeneration agent for ***plain specifications. It's
 packaged as an agentic skill that regenerates working and tested code from a
 `.plain` spec.
